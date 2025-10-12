@@ -1,0 +1,177 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+- url: http://localhost:8080
+  description: Generated server url
+paths:
+  /:
+    get:
+      tags:
+      - car-controller
+      operationId: getCars
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CarBasicInfo"
+components:
+  schemas:
+    CarBasicInfo:
+      type: object
+      properties:
+        group:
+          type: string
+        manufacturer:
+          type: string
+        model:
+          type: string
+        version:
+          type: string
+        carCategory:
+          type: string
+          enum:
+          - hatch
+          - SUV
+          - sedan
+        year:
+          type: integer
+          format: int32
+        transmissionType:
+          type: string
+          enum:
+          - manual
+          - automatic
+          - CVT
+        zeroToHundredKmTimeInSeconds:
+          type: number
+          format: double
+        drivetrain:
+          type: string
+        engineHp:
+          type: number
+          format: double
+        engineTorque:
+          type: number
+          format: double
+        engineType:
+          type: string
+        fuelConsumptionKml:
+          type: number
+          format: double
+        batterSizeKwh:
+          type: number
+          format: double
+        lengthCm:
+          type: number
+          format: double
+        widthCm:
+          type: number
+          format: double
+        heightCm:
+          type: number
+          format: double
+        groundClearanceCm:
+          type: number
+          format: double
+        weightKg:
+          type: integer
+          format: int32
+        hasElectricSteering:
+          type: boolean
+        hasVerticalSteeringWheelAdjustment:
+          type: boolean
+        hasDepthSteeringWheelAdjustment:
+          type: boolean
+        tireDiameterInch:
+          type: integer
+          format: int32
+        hasAlloyWheels:
+          type: boolean
+        hasDiscOnAllWheels:
+          type: boolean
+        hasSpareTire:
+          type: boolean
+        hasElectronicHandBreak:
+          type: boolean
+        hasAbsBreak:
+          type: boolean
+        hasAutoDimmingRearViewMirror:
+          type: boolean
+        hasLeatherSeats:
+          type: boolean
+        hasSoftTouchDoors:
+          type: boolean
+        hasSoftTouchDashboard:
+          type: boolean
+        hasBackSeatUsb:
+          type: boolean
+        screenSizeInch:
+          type: number
+          format: double
+        hasCarPlay:
+          type: boolean
+        hasAndroidAuto:
+          type: boolean
+        hasWirelessCharger:
+          type: boolean
+        hasWirelessChargerVentilation:
+          type: boolean
+        hasPhysicalAcButtons:
+          type: boolean
+        hasDualZoneAc:
+          type: boolean
+        hasElectronicAc:
+          type: boolean
+        hasBackSeatAcVents:
+          type: boolean
+        airbagCount:
+          type: integer
+          format: int32
+        hasLaneAssist:
+          type: boolean
+        hasBlindSpotMonitor:
+          type: boolean
+        hasAdaptiveCruiseControl:
+          type: boolean
+        hasEmergencyBreak:
+          type: boolean
+        hasAutoHighBeam:
+          type: boolean
+        hasDaytimeRunningLights:
+          type: boolean
+        hasAutoLights:
+          type: boolean
+        has360Camera:
+          type: boolean
+        hasFrontProximitySensor:
+          type: boolean
+        hasRearProximitySensor:
+          type: boolean
+        hasRearCamera:
+          type: boolean
+        doors:
+          type: integer
+          format: int32
+        seats:
+          type: integer
+          format: int32
+        hasBackSeatElevatedFloor:
+          type: boolean
+        hasProximityKey:
+          type: boolean
+        extras:
+          type: array
+          items:
+            type: string
+        hasElectronicSeatAdjustment:
+          type: boolean
+        hasHud:
+          type: boolean
+        hasSunRoof:
+          type: boolean
+        hasElectronicTrunk:
+          type: boolean
